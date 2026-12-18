@@ -1430,7 +1430,15 @@ function renderArtifactPane() {
   if (rt.artifactView === 'preview' && canPreview) {
     const t = (art.type || '').toLowerCase(), lang = (art.language || '').toLowerCase();
     if (t === 'markdown' || lang === 'markdown') {
-      artifactBodyEl.innerHTML = '<div class="artifact-md prose">' + renderMarkdown(content) + '</div>';
+      let md = String(content || '').trim();
+      // Unwrap accidental full-content fenced block (```markdown ... ```)
+      const fence = md.match(/^```(?:markdown|md)?\s*\n([\s\S]*?)\n```\s*$/i);
+      if (fence) md = fence[1].trim();
+      else {
+        const open = md.match(/^```(?:markdown|md)?\s*\n([\s\S]*)$/i);
+        if (open) md = open[1].replace(/\n```\s*$/, '').trim();
+      }
+      artifactBodyEl.innerHTML = '<div class="artifact-md prose">' + renderMarkdown(md) + '</div>';
     } else {
       artifactBodyEl.innerHTML = '';
       const iframe = document.createElement('iframe');
