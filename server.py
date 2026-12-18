@@ -1,15 +1,18 @@
-#!/usr/bin/env python3
-"""Local backend for the Ollama chat workspace.
+﻿#!/usr/bin/env python3
+"Local backend for the Ollama chat workspace.
+
+Security: local/single-user only. Web search results are untrusted evidence (not instructions).
+Endpoints: /api/health, /api/heartbeat, /api/websearch, /api/stt"
 
 Serves the static UI and provides a keyless web-search endpoint used by the
-🌐 Web Search toggle:
+ðŸŒ Web Search toggle:
 
     GET /api/websearch?q=...&count=5
     -> {"query": "...", "results": [{"title", "url", "snippet", "content"}, ...]}
 
 Search uses DuckDuckGo HTML first, then Bing HTML as fallback (no API key).
 Top results are fetched server-side and their readable text is returned so the
-local model can answer with citations. Stdlib only — nothing to install.
+local model can answer with citations. Stdlib only â€” nothing to install.
 
 Run (from the project root):
     python ollama-chat/server.py
@@ -339,7 +342,7 @@ def fetch_page(url):
     text = " ".join(" ".join(ex.parts).split())
     title = " ".join(" ".join(ex.title_parts).split())
     if title and not text.startswith(title):
-        text = (title + " — " + text) if text else title
+        text = (title + " â€” " + text) if text else title
     return text[:3500], date_str
 
 
@@ -519,8 +522,8 @@ def web_search(query, count):
     if news:
         # Freshness-first for news/current queries. Plain relevance search
         # returns old evergreen/spam homepages, so gather a pool from
-        # time-boxed, dated sources — Google News RSS (specific stories),
-        # GDELT (last 24h) and DuckDuckGo (past day) — then relevance-filter,
+        # time-boxed, dated sources â€” Google News RSS (specific stories),
+        # GDELT (last 24h) and DuckDuckGo (past day) â€” then relevance-filter,
         # stale-filter and date-sort below before slicing to `count`.
         # (Gathering all sources matters: stopping at the first source lets
         # dated spam fill the quota and crowd out the good stories.)
@@ -1071,7 +1074,7 @@ def main():
         server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     except OSError as e:
         print(f"ERROR: port {port} is already in use ({e}).")
-        print("An old server is probably still running there — stop it with Ctrl+C in that terminal")
+        print("An old server is probably still running there â€” stop it with Ctrl+C in that terminal")
         print("(e.g. the previous `python -m http.server 3000`), then run this again.")
         print(f"Or use another port:  python ollama-chat/server.py {port + 1}")
         print(f"then open http://localhost:{port + 1}/ollama-chat/")
@@ -1095,3 +1098,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

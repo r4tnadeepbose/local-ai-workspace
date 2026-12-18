@@ -1,4 +1,5 @@
 ﻿'use strict';
+// Electron launcher: starts Ollama + local server with RAM-safe env, opens Local AI Workspace, grants localhost mic/camera permissions, cleans up on exit.
 const { app, BrowserWindow, shell, session, desktopCapturer } = require('electron');
 const { spawn } = require('child_process');
 const http = require('http');
@@ -185,3 +186,4 @@ if (!gotLock) {
     if (process.platform !== 'darwin') app.quit();
   });
 }
+
