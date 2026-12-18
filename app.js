@@ -218,8 +218,8 @@ function effectiveGenOptions() {
   const MAX_CTX = 4096; // fast + RAM-safe (25GB budget)
   if (!opts.num_ctx || opts.num_ctx < 1024) opts.num_ctx = 2048;
   if (opts.num_ctx > MAX_CTX) opts.num_ctx = MAX_CTX;
-  if (!opts.num_predict || opts.num_predict < 1024) opts.num_predict = 1024;
-  if (opts.num_predict > 2048) opts.num_predict = 2048;
+  if (!opts.num_predict || opts.num_predict < 1400) opts.num_predict = 1400; // ~700+ words
+  if (opts.num_predict > 3072) opts.num_predict = 3072;
   opts.num_thread = 8;
   // Speed-oriented defaults (keep quality reasonable)
   if (opts.temperature === undefined) opts.temperature = 0.4;
