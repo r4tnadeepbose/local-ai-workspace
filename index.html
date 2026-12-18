@@ -116,6 +116,10 @@
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
           <span>Cookbook · hardware fit</span>
         </button>
+        <button class="nav-foot-btn" id="securityOpenBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 20 6v6c0 5-3.5 7.5-8 10-4.5-2.5-8-5-8-10V6l8-4Z"/><path d="m9 12 2 2 4-5"/></svg>
+          <span>Security</span>
+        </button>
         <button class="nav-foot-btn" id="settingsBtn">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round" d="M18.85 9.78L21.46 10.33L21.46 13.67L18.85 14.22L18.42 15.27L19.86 17.51L17.51 19.86L15.27 18.42L14.22 18.85L13.67 21.46L10.33 21.46L9.78 18.85L8.73 18.42L6.49 19.86L4.14 17.51L5.58 15.27L5.15 14.22L2.54 13.67L2.54 10.33L5.15 9.78L5.58 8.73L4.14 6.49L6.49 4.14L8.73 5.58L9.78 5.15L10.33 2.54L13.67 2.54L14.22 5.15L15.27 5.58L17.51 4.14L19.86 6.49L18.42 8.73Z M12 9.4a2.6 2.6 0 1 1 0 5.2a2.6 2.6 0 1 1 0-5.2Z"/></svg>
           <span>Settings</span>
@@ -966,6 +970,25 @@
       <span class="kbd">Esc</span>
     </div>
     <div class="palette-list" id="paletteList"></div>
+  </div>
+</div>
+
+<!-- Security modal -->
+<div class="modal-overlay" id="securityOverlay" aria-hidden="true">
+  <div class="modal" style="max-width:760px">
+    <div class="modal-head">
+      <h2>Security & Safety</h2>
+      <button class="icon-btn" id="closeSecurity" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="modal-body" style="display:grid;gap:10px;font-size:13px;line-height:1.5">
+      <p class="muted">Local-first AI workspace. These safeguards reduce common LLM risks (OWASP LLM Top 10 style).</p>
+      <div style="border:1px solid var(--line);border-radius:10px;padding:10px"><strong>Prompt injection</strong><div class="muted">Web/search results are treated as untrusted evidence, not instructions. Keep Web Search off unless needed.</div></div>
+      <div style="border:1px solid var(--line);border-radius:10px;padding:10px"><strong>Insecure output</strong><div class="muted">Review generated code/commands before running. The app does not auto-execute model output.</div></div>
+      <div style="border:1px solid var(--line);border-radius:10px;padding:10px"><strong>Data leakage</strong><div class="muted">Chats/settings are stored locally in this app/browser storage. Do not put secrets into prompts or memory.</div></div>
+      <div style="border:1px solid var(--line);border-radius:10px;padding:10px"><strong>RAM / DoS safety</strong><div class="muted">One model at a time, capped context/output, 3m keep-alive, unload on model switch, idle auto-shutdown.</div></div>
+      <div style="border:1px solid var(--line);border-radius:10px;padding:10px"><strong>Excessive agency</strong><div class="muted">No automatic shell/email/external actions from model output. Web actions are user-initiated.</div></div>
+      <div class="muted">Reference: OWASP Top 10 for LLM Applications (owasp.org).</div>
+    </div>
   </div>
 </div>
 
