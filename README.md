@@ -2,13 +2,9 @@
 
 A local-first desktop AI workspace built on [Ollama](https://ollama.com). It runs a local chat UI, local model management, local Whisper STT (optional), and web-search-backed answers when enabled.
 
-## Screenshots
+## Screenshot
 
-### Desktop
-![Chat home](screenshots/chat-home.png)
-
-### Mobile
-![Mobile view](screenshots/mobile-view.png)
+![Desktop chat view](screenshots/chat-home.png)
 
 ## Features
 - Local Ollama chat (streaming)
@@ -30,7 +26,8 @@ A local-first desktop AI workspace built on [Ollama](https://ollama.com). It run
   `
 
 ## Requirements
-- Windows (tested) / Python 3.10+
+- Windows (PC)
+- Python 3.10+
 - [Ollama](https://ollama.com) installed and running
 - At least one Ollama model pulled
 - Node.js only if you want to build the desktop .exe
@@ -69,10 +66,16 @@ Built file: desktop/dist/Local AI Workspace.exe
 Configured for single-model local use (capped context/output, keep-alive, unload on model switch). Adjust in pp.js and desktop/main.js if your machine has more/less RAM.
 
 ## Security
-- No secrets/tokens included.
-- .gitignore blocks env files, keys/certs, logs, builds, node_modules.
-- Review before push; use gh auth login / SSH / Credential Manager (never token-in-URL).
+See [SECURITY.md](SECURITY.md) for local-LLM security notes.
+
+Practical mitigations included:
+- Prompt-injection awareness: web/search results are treated as untrusted evidence (not instructions).
+- No secrets/tokens in repo; .gitignore blocks env/keys/logs/build artifacts.
+- RAM/resource limits: one model loaded, capped context/output, keep-alive, unload on switch.
+- No automatic command execution from model output.
+- Local-first: chats/models run on your machine via Ollama.
+
+Reference: [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 
 ## License
 MIT
-
