@@ -18,21 +18,42 @@ A local-first desktop AI workspace built on [Ollama](https://ollama.com). It run
 - Desktop launcher (Electron portable exe)
 
 ## Download
-- **GitHub ZIP:** Code → Download ZIP, then unzip.
+
+### Windows
+- **ZIP:** Click green **Code** -> **Download ZIP** on GitHub, then extract.
 - **Git:**
-  `ash
-  git clone https://github.com/<your-username>/<repo-name>.git
-  cd <repo-name>
+  `powershell
+  git clone https://github.com/r4tnadeepbose/local-ai-workspace.git
+  cd local-ai-workspace
   `
 
-## Requirements
-- Windows (PC)
-- Python 3.10+
-- [Ollama](https://ollama.com) installed and running
-- At least one Ollama model pulled
-- Node.js only if you want to build the desktop .exe
+### Linux
+`ash
+git clone https://github.com/r4tnadeepbose/local-ai-workspace.git
+cd local-ai-workspace
+`
+(or download ZIP from GitHub and extract)
 
-## Quick start (Windows)
+### macOS
+`ash
+git clone https://github.com/r4tnadeepbose/local-ai-workspace.git
+cd local-ai-workspace
+`
+(or download ZIP from GitHub and extract)
+
+## Requirements
+- [Ollama](https://ollama.com) installed and running
+- Python 3.10+ 
+- At least one Ollama model pulled
+- Node.js only if you want to build the desktop app
+
+Platform notes:
+- **Windows:** fully supported (desktop launcher + local STT fallback).
+- **Linux/macOS:** run the web app via Python server + browser (Ollama supports Linux/macOS). Windows-only STT fallback (SAPI) is not used on Linux/macOS; Whisper.cpp can be used if configured.
+
+## Quick start
+
+### Windows
 1. Install Ollama.
 2. Pull a model:
    `powershell
@@ -45,6 +66,18 @@ A local-first desktop AI workspace built on [Ollama](https://ollama.com). It run
    `
 4. Open: http://localhost:3001/
 
+### Linux / macOS
+1. Install Ollama.
+2. Pull a model:
+   `ash
+   ollama pull deepseek-coder-v2:lite
+   `
+3. Start the local server:
+   `ash
+   python3 server.py 3001
+   `
+4. Open: http://localhost:3001/
+
 ## How to use
 - Select a model from the top bar or **Models** panel.
 - Type a message and press **Enter**.
@@ -53,7 +86,7 @@ A local-first desktop AI workspace built on [Ollama](https://ollama.com). It run
 - Use **Memory** to save local preferences/facts.
 - Use **Unload model (free RAM)** in Models when done.
 
-## Desktop app (optional)
+## Desktop app (optional, Windows)
 The portable .exe is not included in this repo. Build it locally:
 `powershell
 cd desktop
