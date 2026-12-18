@@ -1,0 +1,40 @@
+{
+  "name": "local-ai-workspace",
+  "version": "1.0.0",
+  "description": "Local - AI Workspace (Ollama desktop app)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.local.aiworkspace",
+    "productName": "Local AI Workspace",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "package.json"],
+    "extraResources": [
+      {
+        "from": "../",
+        "to": "app/ollama-chat",
+        "filter": [
+          "index.html",
+          "app.js",
+          "styles.css",
+          "server.py",
+          "favicon.svg",
+          "completion.mp3",
+          "launcher-icon.ico"
+        ]
+      }
+    ],
+    "win": {
+      "target": [{ "target": "portable", "arch": ["x64"] }],
+      "icon": "icon.png"
+    },
+    "portable": { "artifactName": "Local AI Workspace.exe" }
+  }
+}

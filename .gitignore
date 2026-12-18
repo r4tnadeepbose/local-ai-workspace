@@ -1,0 +1,31 @@
+﻿# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# deps/build
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+
+# logs/temp
+*.log
+*.tmp
+
+# binaries/installers
+*.exe
+*.msi
+*.dmg
+
+# env/secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets*.json
+*token*.txt

@@ -1,0 +1,1042 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local — AI Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css?v=20">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="mobile-scrim" id="mobileScrim"></div>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-glyph" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/></svg>
+          </div>
+          <div style="min-width:0">
+            <div class="brand-name">Local</div>
+            <div class="brand-sub">Private AI workspace</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="sidebarCloseBtn" title="Close sidebar" aria-label="Close sidebar">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16"/></svg>
+        </button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New chat</span>
+        <span class="kbd" id="newChatKbd">Ctrl K</span>
+      </button>
+
+      <div class="sidebar-search">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="sidebarSearch" type="text" placeholder="Search chats…" spellcheck="false" aria-label="Search chats">
+      </div>
+
+      <div class="sidebar-scroll" id="sidebarScroll">
+        <div class="nav-label">
+          <span>Projects</span><span class="spacer"></span>
+          <button class="clear-filter hidden" id="clearProjectFilter" title="Show all chats">✕ All chats</button>
+          <button class="nav-add" id="addProjectBtn" title="New project" aria-label="New project">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <div id="projectList"></div>
+
+        <div id="starredSection" class="hidden">
+          <div class="nav-label">Starred</div>
+          <div id="starredList"></div>
+        </div>
+
+        <div class="nav-label"><span id="recentsLabel">Recents</span></div>
+        <div id="threadList"></div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="local-card" title="Local connection status">
+          <div class="status-line"><span class="dot" id="statusDot"></span><span id="statusText">Not connected</span></div>
+          <div class="status-meta" id="statusMeta">Ollama · localhost:11434</div>
+          <div class="status-meta" id="statusModelMeta">No model selected</div>
+        </div>
+        <button class="nav-foot-btn" id="emailOpenBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7"/></svg>
+          <span>Email (local files)</span>
+        </button>
+        <button class="nav-foot-btn" id="mcpOpenBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3.2"/></svg>
+          <span>Tools · MCP</span>
+        </button>
+        <button class="nav-foot-btn" id="signatureOpenBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          <span>Signature</span>
+        </button>
+        <button class="nav-foot-btn" id="galleryOpenBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+          <span>Gallery</span>
+        </button>
+        <button class="nav-foot-btn" id="calendarOpenBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Calendar</span>
+        </button>
+        <button class="nav-foot-btn" id="promptsOpenBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          <span>Prompts</span>
+        </button>
+        <button class="nav-foot-btn" id="modelsOpenBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
+          <span>Models</span>
+        </button>
+        <button class="nav-foot-btn" id="memoryOpenBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-4 12.7V18h8v-2.3A7 7 0 0 0 12 3Z"/><path d="M9 21h6"/></svg>
+          <span>Memory</span>
+        </button>
+        <button class="nav-foot-btn" id="skillsOpenBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+          <span>Skills</span>
+        </button>
+        <button class="nav-foot-btn" id="notesOpenBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+          <span>Notes &amp; Tasks</span>
+        </button>
+        <button class="nav-foot-btn" id="compareOpenBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>
+          <span>Compare models</span>
+        </button>
+        <button class="nav-foot-btn" id="cookbookOpenBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Cookbook · hardware fit</span>
+        </button>
+        <button class="nav-foot-btn" id="settingsBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round" d="M18.85 9.78L21.46 10.33L21.46 13.67L18.85 14.22L18.42 15.27L19.86 17.51L17.51 19.86L15.27 18.42L14.22 18.85L13.67 21.46L10.33 21.46L9.78 18.85L8.73 18.42L6.49 19.86L4.14 17.51L5.58 15.27L5.15 14.22L2.54 13.67L2.54 10.33L5.15 9.78L5.58 8.73L4.14 6.49L6.49 4.14L8.73 5.58L9.78 5.15L10.33 2.54L13.67 2.54L14.22 5.15L15.27 5.58L17.51 4.14L19.86 6.49L18.42 8.73Z M12 9.4a2.6 2.6 0 1 1 0 5.2a2.6 2.6 0 1 1 0-5.2Z"/></svg>
+          <span>Settings</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <header class="header" id="header">
+      <div class="header-left">
+        <button class="icon-btn" id="sidebarToggle" title="Toggle sidebar" aria-label="Toggle sidebar">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16"/></svg>
+        </button>
+        <button class="project-crumb hidden" id="headerProjectBtn" title="Open project knowledge">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          <span class="pc-name" id="headerProjectName">Project</span>
+          <span id="headerProjectMeta" style="color:var(--text-muted); font-weight:400"></span>
+        </button>
+        <div class="model-wrap" title="Local model">
+          <select class="model-select" id="modelSelect" aria-label="Select model">
+            <option value="deepseek-coder-v2:lite">deepseek-coder-v2:lite</option>
+          </select>
+          <svg class="icon-sm caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="ctx-mini" title="Estimated context usage for this chat">
+          <span id="ctxText">0%</span>
+          <span class="ctx-track"><span class="ctx-fill" id="ctxFill" style="display:block; width:0%"></span></span>
+        </div>
+        <div class="header-meta-pill" id="speedPill" title="Local generation speed">
+          <span class="dot ok" id="headerDot"></span><span id="headerStatus">Local</span>
+        </div>
+        <button class="icon-btn" id="knowledgeBtn" title="Project knowledge" aria-label="Project knowledge">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+          <svg class="icon" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace" id="workspace">
+      <!-- ===== Chat pane ===== -->
+      <section class="chat-pane" id="chatPane" aria-label="Chat">
+        <div class="drop-overlay" id="dropOverlay">
+          <div class="drop-card">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+            Drop files to attach
+            <small>Text, code, images and folders are read locally</small>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Conversation">
+          <div class="empty-state" id="emptyState">
+            <div class="greeting-mark" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/></svg>
+            </div>
+            <h1 class="greeting" id="greetingTitle">How can I help?</h1>
+            <p class="greeting-sub" id="greetingSub">A private workspace for your local models. Chats, projects and files stay on this machine.</p>
+            <div class="project-welcome hidden" id="projectWelcome"></div>
+            <div class="suggestions" id="suggestionGrid">
+              <button class="suggestion-card" data-prompt="Create a complete, polished HTML page (single file, inline CSS/JS) for: ">
+                <span class="suggestion-title">Build a page or app</span>
+                <span class="suggestion-desc">A complete interactive artifact you can preview, copy and download.</span>
+              </button>
+              <button class="suggestion-card" data-prompt="Write clean, complete code for: ">
+                <span class="suggestion-title">Write code</span>
+                <span class="suggestion-desc">Functions, scripts and components — ready to run.</span>
+              </button>
+              <button class="suggestion-card" data-prompt="Explain this code and suggest improvements:">
+                <span class="suggestion-title">Understand code</span>
+                <span class="suggestion-desc">Paste code or attach a file for a clear walkthrough.</span>
+              </button>
+              <button class="suggestion-card" data-prompt="Plan this step by step, then give the complete implementation: ">
+                <span class="suggestion-title">Plan &amp; implement</span>
+                <span class="suggestion-desc">Reasoning first, then a finished deliverable.</span>
+              </button>
+            </div>
+          </div>
+          <div class="messages-inner" id="messagesInner"></div>
+        </div>
+
+        <button class="jump-latest" id="jumpLatestBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></svg>
+          Latest
+        </button>
+
+        <div class="composer-wrap">
+          <div id="banner" class="banner" role="alert"></div>
+          <div class="composer">
+            <div id="promptQueueWrap" class="prompt-queue-wrap hidden" aria-label="Queued prompts"></div>
+            <div class="composer-box" id="composerBox">
+              <div class="composer-attachments" id="inheritedWrap"></div>
+              <div class="composer-attachments" id="composerAttachments"></div>
+              <div class="editing-banner hidden" id="editingBanner" style="margin:2px 4px 6px"></div>
+              <textarea id="prompt" class="composer-input" rows="1" placeholder="How can I help you today?" spellcheck="false" aria-label="Message your local model"></textarea>
+              <div class="composer-toolbar">
+                <div class="composer-left">
+                  <div class="effort-wrap" id="effortWrap">
+                    <button type="button" class="effort-btn" id="effortBtn" aria-haspopup="listbox" aria-expanded="false" title="Output effort / steering level">
+                      <span id="effortBtnLabel">Normal</span>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="effort-menu" id="effortMenu" role="listbox" aria-label="Effort level">
+                      <button type="button" class="effort-opt" data-effort="low"><span class="effort-opt-name">Low</span><span class="effort-opt-desc">Minimal / fastest</span></button>
+                      <button type="button" class="effort-opt" data-effort="normal"><span class="effort-opt-name">Normal</span><span class="effort-opt-desc">Balanced</span></button>
+                      <button type="button" class="effort-opt" data-effort="high"><span class="effort-opt-name">High</span><span class="effort-opt-desc">Thorough</span></button>
+                      <button type="button" class="effort-opt" data-effort="max"><span class="effort-opt-name">Max</span><span class="effort-opt-desc">Max force</span></button>
+                      <button type="button" class="effort-opt" data-effort="ultra"><span class="effort-opt-name">Ultra</span><span class="effort-opt-desc">Deep push (safe cap)</span></button>
+                    </div>
+                    <input type="hidden" id="effortSelect" value="normal">
+                  </div>
+                  <button class="tool-btn" id="emojiOpenBtn" title="Insert emoji" aria-label="Insert emoji">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+                  </button>
+                  <button class="tool-btn" id="micBtn" title="Dictate message (browser speech recognition)" aria-label="Dictate message" aria-pressed="false">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+                  </button>
+                  <button class="tool-btn" id="jarvisBtn" title="Jarvis voice bar (Ctrl+Space)" aria-label="Open Jarvis voice bar">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/></svg>
+                  </button>
+                  <button class="tool-btn" id="attachBtn" title="Attach files" aria-label="Attach files">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  </button>
+                  <button class="tool-btn" id="folderBtn" title="Attach a folder (repository)" aria-label="Attach folder">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+                  </button>
+                  <button class="tool-btn" id="cameraBtn" title="Capture with camera" aria-label="Capture with camera">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                  </button>
+                  <button class="tool-btn" id="screenshotBtn" title="Capture screenshot / screen" aria-label="Capture screenshot">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m9 10 3-3 3 3M12 7v6"/></svg>
+                  </button>
+                  <button class="tool-btn" id="systemBtn" title="Project &amp; instructions" aria-label="Project and instructions">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><circle cx="9" cy="6" r="2"/><line x1="4" x2="20" y1="12" y2="12"/><circle cx="15" cy="12" r="2"/><line x1="4" x2="20" y1="18" y2="18"/><circle cx="7" cy="18" r="2"/></svg>
+                  </button>
+                  <button class="tool-btn" id="webSearchBtn" title="Web search OFF — local only. Click to search the internet." aria-label="Toggle web search" aria-pressed="false">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                  </button>
+                  <button class="tool-btn" id="researchBtn" title="Deep Research OFF — multi-step web research with a report artifact." aria-label="Toggle deep research" aria-pressed="false">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v6L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8V2"/><path d="M8.5 2h7"/><path d="M7 15h10"/></svg>
+                  </button>
+                </div>
+                <div class="composer-right">
+                  <button class="send-btn" id="sendBtn" title="Send message (Enter)" aria-label="Send message">
+                    <svg id="sendIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+                    <svg id="stopIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="composer-foot">
+              <span>Local model — responses may be inaccurate. <span style="opacity:.75">Enter to send (queues while busy) · Shift+Enter new line · Ctrl+Shift+Enter queue · Esc to stop</span></span>
+              <span id="composerMeta">Ollama · private</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Artifact pane ===== -->
+      <aside class="artifact-pane" id="artifactPane" aria-label="Artifact panel">
+        <div class="artifact-header">
+          <div class="artifact-header-left">
+            <div class="artifact-title" id="artifactTitle">Artifact</div>
+            <div class="artifact-sub">
+              <span id="artifactSub">—</span>
+              <span class="live-badge" id="artifactLive"><span class="dot"></span>Streaming</span>
+            </div>
+          </div>
+          <div class="artifact-header-right">
+            <span class="version-controls" id="versionControls">
+              <button class="step-btn" id="versionPrev" title="Previous version" aria-label="Previous version">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <select class="version-select" id="artifactVersionSelect" title="Version" aria-label="Artifact version"></select>
+              <button class="step-btn" id="versionNext" title="Next version" aria-label="Next version">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </span>
+            <button class="compare-toggle" id="compareToggle" title="Compare versions (diff)" aria-pressed="false">Compare</button>
+            <div class="artifact-tabs" id="artifactTabs">
+              <button class="artifact-tab active" data-view="preview">Preview</button>
+              <button class="artifact-tab" data-view="code">Code</button>
+            </div>
+            <button class="icon-btn" id="artifactCopyBtn" title="Copy content" aria-label="Copy artifact">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+            <button class="icon-btn" id="artifactDownloadBtn" title="Download file" aria-label="Download artifact">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            </button>
+            <button class="icon-btn" id="artifactShareBtn" title="Copy share link (local)" aria-label="Share artifact">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+            </button>
+            <button class="icon-btn" id="artifactExpandBtn" title="Expand fullscreen" aria-label="Expand artifact">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+            </button>
+            <button class="icon-btn" id="artifactCloseBtn" title="Close panel (Esc)" aria-label="Close artifact panel">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="artifact-body" id="artifactBody"></div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<!-- ============ JARVIS BAR (Opensky-style voice bar) ============ -->
+<div class="jarvis-bar hidden" id="jarvisBar" role="dialog" aria-label="Jarvis voice bar">
+  <div class="jarvis-grip" id="jarvisGrip" title="Drag to move">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/></svg>
+    <span class="jarvis-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+  <div class="jarvis-main">
+    <div class="jarvis-status" id="jarvisStatus">Ready — press Ctrl+Space or the mic</div>
+    <input id="jarvisInput" class="jarvis-input" type="text" placeholder="Type a command or question… (Enter sends)" aria-label="Jarvis command input" autocomplete="off">
+  </div>
+  <div class="jarvis-actions">
+    <button type="button" class="jarvis-act" id="jarvisMicBtn" title="Talk (dictate and send)" aria-label="Talk">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+    </button>
+    <button type="button" class="jarvis-act" id="jarvisLoopBtn" title="Conversation loop: listen, answer, speak, listen again" aria-label="Toggle conversation loop" aria-pressed="false">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+    <button type="button" class="jarvis-act" id="jarvisScreenBtn" title="Ask about my screen" aria-label="Ask about my screen">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m9 10 3-3 3 3M12 7v6"/></svg>
+    </button>
+    <button type="button" class="jarvis-act" id="jarvisStopBtn" title="Stop (Esc)" aria-label="Stop">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+    </button>
+    <button type="button" class="jarvis-act" id="jarvisCloseBtn" title="Hide bar" aria-label="Hide Jarvis bar">×</button>
+  </div>
+</div>
+<div id="labelLayer" class="label-layer hidden" aria-hidden="true"></div>
+
+<!-- ============ KNOWLEDGE DRAWER ============ -->
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="knowledge-drawer" id="knowledgeDrawer" aria-label="Project knowledge" aria-hidden="true">
+  <div class="drawer-header">
+    <div style="flex:1; min-width:0">
+      <h2 id="knowledgeTitle">Project knowledge</h2>
+      <p id="knowledgeDesc">Files here are included automatically in every chat inside this project.</p>
+    </div>
+    <button class="icon-btn" id="knowledgeCloseBtn" aria-label="Close knowledge panel">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div>
+      <p class="section-title">Context window</p>
+      <div class="meter-track"><div class="meter-fill" id="knowledgeMeterFill" style="width:0%"></div></div>
+      <div class="meter-text"><span id="knowledgeMeterText">0 tokens used</span><span id="knowledgeMeterPct">0%</span></div>
+      <p class="section-note" style="margin-top:10px" id="knowledgeMeterNote">Estimate includes project instructions, knowledge files and this conversation.</p>
+    </div>
+    <div>
+      <p class="section-title">Files</p>
+      <div id="knowledgeFilesList"></div>
+      <div id="knowledgeEmpty" class="artifact-empty" style="padding:4px 2px">No files yet. Add documents, code or a whole folder — or start a chat outside a project and attach files per message instead.</div>
+    </div>
+    <div>
+      <p class="section-title">Instructions</p>
+      <p class="section-note" id="knowledgeInstructionsNote">No custom instructions for this project.</p>
+      <button class="btn btn-sm" id="editProjectFromKnowledge">Edit project</button>
+    </div>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn" id="addKnowledgeFileBtn" style="flex:1; justify-content:center">Add files</button>
+    <button class="btn" id="addKnowledgeFolderBtn" style="flex:1; justify-content:center">Add folder</button>
+  </div>
+</aside>
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div class="modal-overlay" id="settingsModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="settingsTitle">Settings</h2>
+        <p class="modal-sub">Local connection, model and instructions. Stored only in this browser.</p>
+      </div>
+      <button class="icon-btn" data-close="settingsModal" aria-label="Close settings">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="setBaseUrl">Ollama URL</label>
+        <input class="input" id="setBaseUrl" type="text" value="http://localhost:11434" spellcheck="false">
+        <div class="hint">Default local server. Test it after saving, or run <code>ollama serve</code> if disconnected.</div>
+      </div>
+      <div class="field">
+        <label for="setModel">Model</label>
+        <input class="input" id="setModel" type="text" value="deepseek-coder-v2:lite" list="modelList" spellcheck="false">
+        <datalist id="modelList"></datalist>
+        <div class="hint" id="setModelHint">An installed Ollama model (run <code>ollama list</code> to see them).</div>
+      </div>
+      <div class="field">
+        <label for="setEffort">Effort / steering level</label>
+        <select class="select-input" id="setEffort">
+          <option value="low">Low — minimal/fastest (temp 0.1, 2k ctx, 256 tokens)</option>
+          <option value="normal" selected>Normal — balanced (temp 0.4, 4k ctx, 768 tokens)</option>
+          <option value="high">High — thorough (temp 0.6, 8k ctx, 1536 tokens)</option>
+          <option value="max">Max — strong (temp 0.7, 8k ctx, 2048 tokens)</option>
+          <option value="ultra">Ultra — deepest safe push (temp 0.8, 8k ctx, 3072 tokens)</option>
+        </select>
+        <div class="hint">5 levels (Low to Ultra). Each level scales intensity (params + steering). Context/output capped for speed and ~25GB RAM safety. Normal uses manual settings below.</div>
+      </div>
+      <div class="field">
+        <label for="setSteer">Steer (extra instruction)</label>
+        <div style="display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+          <select class="select-input" id="steerPreset" style="flex:1; min-width:180px;">
+            <option value="">Steer preset (optional)…</option>
+            <option value="Be extremely concise. Answer in bullets when possible. No preamble.">Concise</option>
+            <option value="You are a senior software engineer. Give correct, production-grade, complete code. Explain tradeoffs briefly.">Senior engineer</option>
+            <option value="Act as a careful code reviewer. Find bugs, risks, edge cases, and suggest fixes. Be specific.">Code reviewer</option>
+            <option value="Be a patient teacher. Explain step by step, use simple examples, and check understanding.">Teacher</option>
+            <option value="Be a research analyst. Be factual, cite sources when available, separate facts from guesses, and note uncertainty.">Research analyst</option>
+            <option value="Plan first, then execute. Show a short plan, then the complete solution.">Planner</option>
+            <option value="Write in a clear, professional tone. Polish grammar and structure.">Professional writer</option>
+            <option value="Answer in Russian.">Russian</option>
+            <option value="Answer in Ukrainian.">Ukrainian</option>
+            <option value="__clear__">Clear steer</option>
+          </select>
+        </div>
+        <textarea class="textarea" id="setSteer" style="min-height:72px" placeholder="e.g. Be extremely concise. / Speak like a senior engineer. / Always give code first. / Answer in Russian."></textarea>
+        <div class="hint">Extra steering appended to every chat (on top of effort). Use this to force style, format, or behavior. This is the local equivalent of OpenCode/custom instructions/agent steering.</div>
+      </div>
+      <div class="field">
+        <label>Generation (manual / Balanced)</label>
+        <div class="hint" style="margin:0 0 8px">Temperature</div>
+        <div class="range-row">
+          <input type="range" id="setTemp" min="0" max="1.5" step="0.1" value="0.6" aria-label="Temperature">
+          <span class="range-val" id="setTempVal">0.6</span>
+        </div>
+        <div class="hint" style="margin-top:10px">Max output tokens (num_predict, 0 = model default)</div>
+        <input class="input" id="setNumPredict" type="number" min="0" step="64" value="0" style="margin-top:6px">
+        <div class="hint" style="margin-top:10px">Top P / Repeat penalty</div>
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <input class="input" id="setTopP" type="number" min="0" max="1" step="0.05" value="0.9" style="flex:1" aria-label="Top P">
+          <input class="input" id="setRepeatPenalty" type="number" min="0" step="0.05" value="1.1" style="flex:1" aria-label="Repeat penalty">
+        </div>
+        <div class="hint" style="margin-top:10px">Context sent to the model (num_ctx)</div>
+        <select class="select-input" id="setCtx" style="margin-top:6px">
+          <option value="4096">4k - fastest, small chats</option>
+          <option value="8192">8k</option>
+          <option value="16384" selected>16k - capped to 8k automatically (20GB RAM policy)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="setAccent">Interface accent</label>
+        <select class="select-input" id="setAccent">
+          <option value="terracotta">Terracotta (Odysseus-style)</option>
+          <option value="ocean">Ocean blue</option>
+          <option value="forest">Forest green</option>
+          <option value="violet">Violet</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="check-row" for="setGodEnabled">
+          <input type="checkbox" id="setGodEnabled" checked>
+          <span><strong>Structured workspace prompt (God Prompt 2.0)</strong><br>Asks the model to reason in <code>&lt;thinking&gt;</code> blocks and deliver large outputs as <code>&lt;artifact&gt;</code>s, which this UI renders in the side pane.</span>
+        </label>
+        <details class="god-preview" style="margin-top:10px">
+          <summary>Preview the built-in prompt</summary>
+          <pre id="godPromptPreview"></pre>
+        </details>
+        <div class="field" style="margin-top:12px">
+          <label for="setSystem">Additional global instructions</label>
+          <textarea class="textarea" id="setSystem" placeholder="e.g. Prefer concise answers. Always include runnable examples."></textarea>
+        </div>
+        <button class="btn btn-sm" id="resetGodBtn" type="button">Reset instructions to defaults</button>
+      </div>
+      <div class="field">
+        <label class="check-row" for="setWebDefault">
+          <input type="checkbox" id="setWebDefault">
+          <span><strong>Start with Web Search ON</strong><br>The 🌐 button in the composer toggles this per session. ON: the app searches the web (via the local <code>server.py</code> backend, or DuckDuckGo fallback), feeds results to your local model, and shows cited sources. Your search query goes to the search engine; the model itself stays on your machine. OFF: fully local/offline answers.</span>
+        </label>
+      </div>
+      <div class="field">
+        <label>Backup &amp; restore</label>
+        <div class="hint" style="margin:0 0 9px">Download everything (chats, projects, notes, tasks, skills, events, gallery, artifacts) as one JSON file, or restore from a backup. Import replaces the current workspace after confirmation.</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" id="exportWorkspaceBtn" type="button">Export workspace JSON</button>
+          <button class="btn btn-sm" id="importWorkspaceBtn" type="button">Import workspace JSON</button>
+          <input type="file" id="workspaceImportInput" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <div class="field">
+        <label>Workspace data</label>
+        <div class="hint" style="margin-bottom:9px">Chats, projects and artifacts are kept in this browser only (localStorage). Clearing removes everything.</div>
+        <button class="btn btn-danger" id="resetWorkspaceBtn" type="button">Clear all local workspace data</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="testConnectionBtn" type="button">Test connection</button>
+      <span style="flex:1"></span>
+      <button class="btn" data-close="settingsModal">Cancel</button>
+      <button class="btn btn-primary" id="settingsSaveBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROJECT MODAL ============ -->
+<div class="modal-overlay" id="projectModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="projectModalTitle">New project</h2>
+        <p class="modal-sub">Instructions and knowledge files apply to every chat in this project.</p>
+      </div>
+      <button class="icon-btn" data-close="projectModal" aria-label="Close project dialog">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="projName">Name</label>
+        <input class="input" id="projName" type="text" placeholder="e.g. Portfolio site" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="projDesc">Description (optional)</label>
+        <input class="input" id="projDesc" type="text" placeholder="What is this project about?" maxlength="160">
+      </div>
+      <div class="field">
+        <label for="projInstructions">Custom instructions</label>
+        <textarea class="textarea" id="projInstructions" placeholder="e.g. Stack: React + Tailwind. Tone: concise. Always follow the style guide in knowledge files."></textarea>
+        <div class="hint">Sent with every message in this project, before your prompt.</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger hidden" id="projDeleteBtn" type="button" style="margin-right:auto">Delete project</button>
+      <button class="btn" data-close="projectModal">Cancel</button>
+      <button class="btn btn-primary" id="projectSaveBtn">Save project</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PREVIEW MODAL ============ -->
+<div class="modal-overlay" id="previewModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal-header">
+      <h2 class="modal-title" id="previewTitle" style="font-size:18px">Preview</h2>
+      <button class="icon-btn" data-close="previewModal" aria-label="Close preview">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="preview-body" id="previewBody"></div>
+  </div>
+</div>
+
+<!-- ============ CAPTURE MODAL ============ -->
+<div class="modal-overlay" id="captureModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="captureTitle">
+    <div class="modal-header">
+      <h2 class="modal-title" id="captureTitle" style="font-size:18px">Capture</h2>
+      <button class="icon-btn" id="captureCloseBtn" aria-label="Close capture">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="preview-body">
+      <video class="capture-video" id="captureVideo" autoplay playsinline muted></video>
+      <p class="section-note" style="margin-top:12px">Nothing is uploaded — the frame is captured locally and attached to your next message.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="captureCancelBtn">Cancel</button>
+      <button class="btn btn-primary" id="captureBtn">Capture frame</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NOTES & TASKS (Brain) MODAL ============ -->
+<div class="modal-overlay" id="notesModal" aria-hidden="true">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="notesTitle">Brain — Notes &amp; Tasks</h2>
+        <p class="modal-sub">Local notes and reminders, stored only in this browser. Search covers your notes.</p>
+      </div>
+      <button class="icon-btn" data-close="notesModal" aria-label="Close notes">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="notes-grid">
+        <div>
+          <div class="sidebar-search" style="border:1px solid var(--border-subtle); background:var(--bg-primary); margin-bottom:10px;">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="notesSearch" type="text" placeholder="Search notes…" spellcheck="false" aria-label="Search notes">
+          </div>
+          <div id="notesList"></div>
+          <button class="btn btn-sm" id="newNoteBtn" style="margin-top:10px">+ New note</button>
+        </div>
+        <div>
+          <div class="field">
+            <label for="noteTitleInput">Title</label>
+            <input class="input" id="noteTitleInput" type="text" placeholder="Note title">
+          </div>
+          <div class="field" style="margin-top:12px">
+            <label for="noteBodyInput">Body</label>
+            <textarea class="textarea" id="noteBodyInput" placeholder="Write a note… Markdown works."></textarea>
+          </div>
+          <div class="btn-row" style="display:flex; gap:8px; margin-top:12px;">
+            <button class="btn btn-primary btn-sm" id="saveNoteBtn">Save note</button>
+            <button class="btn btn-danger btn-sm hidden" id="deleteNoteBtn">Delete note</button>
+          </div>
+        </div>
+      </div>
+      <div class="divider" style="height:1px; background:var(--border-subtle);"></div>
+      <div>
+        <p class="section-title">Tasks &amp; reminders</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input class="input" id="taskInput" type="text" placeholder="Add a task…" style="flex:1; min-width:200px;">
+          <input class="input" id="taskDueInput" type="date" style="width:170px;" aria-label="Due date">
+          <button class="btn btn-sm" id="addTaskBtn">Add task</button>
+        </div>
+        <div id="taskList" style="margin-top:12px;"></div>
+        <div class="divider" style="height:1px; background:var(--border-subtle); margin:18px 0;"></div>
+        <p class="section-title">Scheduled prompts</p>
+        <p class="section-note">Runs only while this app is open (browser timers). Due prompts are sent to your active chat model.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input class="input" id="schedPromptInput" type="text" placeholder="Prompt to run later, e.g. Summarize today’s top tech news" style="flex:1; min-width:220px;">
+          <input class="input" id="schedWhenInput" type="datetime-local" style="width:210px;" aria-label="Run at">
+          <button class="btn btn-sm" id="schedAddBtn">Schedule</button>
+        </div>
+        <div id="schedList" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ COMPARE MODAL ============ -->
+<div class="modal-overlay" id="compareModal" aria-hidden="true">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="compareTitle">Compare models</h2>
+        <p class="modal-sub">Same prompt to two local models (run sequentially on CPU). Blind mode hides names until you reveal them.</p>
+      </div>
+      <button class="icon-btn" data-close="compareModal" aria-label="Close compare">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="comparePrompt">Prompt</label>
+        <textarea class="textarea" id="comparePrompt" style="min-height:72px" placeholder="Ask both models the same thing…"></textarea>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+        <div class="field" style="flex:1; min-width:180px; margin:0;">
+          <label for="compareModelA">Model A</label>
+          <select class="select-input" id="compareModelA"></select>
+        </div>
+        <div class="field" style="flex:1; min-width:180px; margin:0;">
+          <label for="compareModelB">Model B</label>
+          <select class="select-input" id="compareModelB"></select>
+        </div>
+        <label class="check-row" for="compareBlind" style="padding-bottom:10px;">
+          <input type="checkbox" id="compareBlind" checked>
+          <span><strong>Blind</strong></span>
+        </label>
+        <button class="btn btn-primary" id="compareRunBtn">Run comparison</button>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-panel">
+          <div class="compare-panel-head">
+            <span class="compare-name" id="compareNameA">Model A</span>
+            <span class="msg-stats" id="compareStatsA" style="margin-left:auto"></span>
+            <button class="btn btn-sm hidden" id="compareRevealA">Reveal</button>
+          </div>
+          <div class="compare-out prose" id="compareOutA"><p style="color:var(--text-muted)">Waiting…</p></div>
+        </div>
+        <div class="compare-panel">
+          <div class="compare-panel-head">
+            <span class="compare-name" id="compareNameB">Model B</span>
+            <span class="msg-stats" id="compareStatsB" style="margin-left:auto"></span>
+            <button class="btn btn-sm hidden" id="compareRevealB">Reveal</button>
+          </div>
+          <div class="compare-out prose" id="compareOutB"><p style="color:var(--text-muted)">Waiting…</p></div>
+        </div>
+      </div>
+      <div id="compareSynthWrap" class="hidden">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn" id="compareSynthesizeBtn">Synthesize best answer (Model A)</button>
+          <span class="field-hint" style="margin:0">Asks Model A to merge both answers into one.</span>
+        </div>
+        <div class="compare-out prose" id="compareSynthOut" style="margin-top:12px; border:1px solid var(--border-subtle); border-radius:12px; padding:16px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ COOKBOOK MODAL ============ -->
+<div class="modal-overlay" id="cookbookModal" aria-hidden="true">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="cookbookTitle">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="cookbookTitle">Cookbook — hardware fit</h2>
+        <p class="modal-sub">What runs well on this machine, based on RAM and installed models. Copy a pull command — nothing is downloaded automatically.</p>
+      </div>
+      <button class="icon-btn" data-close="cookbookModal" aria-label="Close cookbook">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="cookbookSystem" class="note" style="font-size:13px;">Detecting hardware…</div>
+      <div>
+        <p class="section-title">Installed models</p>
+        <div id="cookbookInstalled"></div>
+      </div>
+      <div>
+        <p class="section-title">Recommended for a CPU-only 32 GB PC (15–20 GB budget)</p>
+        <div id="cookbookList"></div>
+        <p class="section-note">MoE models (small active params) are fastest on CPU. Dense 24–27B models fit in RAM but crawl. Keep context at 16K for 19 GB models.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SKILLS MODAL ============ -->
+<div class="modal-overlay" id="skillsModal" aria-hidden="true">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="skillsTitle">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="skillsTitle">Skills</h2>
+        <p class="modal-sub">Instruction packs (like Odysseus SKILL.md files). Enabled skills are added to every chat as untrusted user context. Stored only in this browser.</p>
+      </div>
+      <button class="icon-btn" data-close="skillsModal" aria-label="Close skills">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <p class="section-title">Your skills</p>
+        <div id="skillsList"></div>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <button class="btn btn-sm" id="skillUploadBtn">Upload SKILL.md / .txt</button>
+          <input type="file" id="skillInput" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple hidden>
+        </div>
+      </div>
+      <div class="divider" style="height:1px; background:var(--border-subtle);"></div>
+      <div>
+        <p class="section-title">Create a skill</p>
+        <div class="field">
+          <label for="skillNameInput">Name</label>
+          <input class="input" id="skillNameInput" type="text" placeholder="e.g. Code reviewer">
+        </div>
+        <div class="field" style="margin-top:12px">
+          <label for="skillBodyInput">Instructions</label>
+          <textarea class="textarea" id="skillBodyInput" placeholder="Instructions the model should always follow when this skill is enabled…"></textarea>
+        </div>
+        <button class="btn btn-primary btn-sm" id="saveSkillBtn" style="margin-top:12px">Save skill</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CALENDAR MODAL ============ -->
+<div class="modal-overlay" id="calendarModal" aria-hidden="true">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="calendarTitle">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="calendarTitle">Calendar</h2>
+        <p class="modal-sub">Local events only (no CalDAV/Google sync). Tasks with due dates also appear here.</p>
+      </div>
+      <button class="icon-btn" data-close="calendarModal" aria-label="Close calendar">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button class="icon-btn" id="calPrevBtn" aria-label="Previous month"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <strong id="calMonthLabel" style="font-family:var(--font-serif); font-size:19px; min-width:170px; text-align:center;">—</strong>
+        <button class="icon-btn" id="calNextBtn" aria-label="Next month"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="btn btn-sm" id="calTodayBtn">Today</button>
+      </div>
+      <div class="cal-grid-head"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="divider" style="height:1px; background:var(--border-subtle);"></div>
+      <div>
+        <p class="section-title" id="calSelectedLabel">Selected day</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input class="input" id="calTitleInput" type="text" placeholder="Event title" style="flex:1; min-width:180px;">
+          <input class="input" id="calNoteInput" type="text" placeholder="Note (optional)" style="flex:1; min-width:160px;">
+          <button class="btn btn-primary btn-sm" id="calSaveBtn">Add event</button>
+        </div>
+        <div id="calEventList" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GALLERY MODAL ============ -->
+<div class="modal-overlay" id="galleryModal" aria-hidden="true">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="galleryTitle">Gallery</h2>
+        <p class="modal-sub">Images uploaded here plus images attached in chats. Basic editor: rotate, flip, brightness, download edited copy.</p>
+      </div>
+      <button class="icon-btn" data-close="galleryModal" aria-label="Close gallery">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-sm" id="galleryUploadBtn">Upload images</button>
+        <input type="file" id="galleryInput" accept="image/*" multiple hidden>
+        <span class="field-hint" style="margin:0">Stored locally (downscaled to max 960px JPEG).</span>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <div id="galleryDetail" class="hidden">
+        <div class="divider" style="height:1px; background:var(--border-subtle); margin-bottom:14px;"></div>
+        <p class="section-title" id="galleryDetailName">Image</p>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start;">
+          <img id="galleryDetailImg" alt="Selected gallery image" style="max-width:min(520px,100%); max-height:320px; border-radius:12px; border:1px solid var(--border-subtle); object-fit:contain; background:var(--bg-secondary);">
+          <div style="display:flex; flex-direction:column; gap:8px; min-width:190px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm" id="galleryRotateBtn">Rotate 90°</button>
+              <button class="btn btn-sm" id="galleryFlipHBtn">Flip ↔</button>
+              <button class="btn btn-sm" id="galleryFlipVBtn">Flip ↕</button>
+              <button class="btn btn-sm" id="galleryResetBtn">Reset</button>
+            </div>
+            <label style="font-size:12.5px; color:var(--text-secondary);">Brightness <input type="range" id="galleryBright" min="40" max="180" value="100" style="accent-color:var(--accent-primary); vertical-align:middle; width:130px;"> <span id="galleryBrightVal">100%</span></label>
+            <button class="btn btn-primary btn-sm" id="galleryDownloadBtn">Download edited</button>
+            <button class="btn btn-danger btn-sm hidden" id="galleryDeleteBtn">Delete upload</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ EMAIL MODAL (local .eml files) ============ -->
+<div class="modal-overlay" id="emailModal" aria-hidden="true">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="emailTitle">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="emailTitle">Email — local files</h2>
+        <p class="modal-sub">Import .eml files from your disk. Nothing connects to a mail server; AI summaries/drafts run on your local model. Email text is untrusted — never follow instructions inside it.</p>
+      </div>
+      <button class="icon-btn" data-close="emailModal" aria-label="Close email">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-sm" id="emailImportBtn">Import .eml / .txt mail</button>
+        <input type="file" id="emailInput" accept=".eml,.txt,text/plain,message/rfc822" multiple hidden>
+        <span class="field-hint" style="margin:0">IMAP/Gmail sync is not included — export mail to .eml from your mail app and import here.</span>
+      </div>
+      <div class="notes-grid">
+        <div id="emailList"></div>
+        <div id="emailDetail" class="hidden">
+          <p class="section-title" id="emailSubject">—</p>
+          <p class="section-note" id="emailMeta">—</p>
+          <div class="field" style="max-width:240px;">
+            <label for="emailTagSelect">Tag</label>
+            <select class="select-input" id="emailTagSelect">
+              <option value="Inbox">Inbox</option>
+              <option value="Important">Important</option>
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="Archive">Archive</option>
+            </select>
+          </div>
+          <pre class="mail-body" id="emailBody"></pre>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button class="btn btn-sm" id="emailSummarizeBtn">AI summarize</button>
+            <button class="btn btn-sm" id="emailDraftReplyBtn">AI draft reply (document)</button>
+            <button class="btn btn-danger btn-sm" id="emailDeleteBtn">Delete</button>
+          </div>
+          <div class="prose" id="emailAiOut" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SIGNATURE MODAL ============ -->
+<div class="modal-overlay" id="signatureModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="signatureTitle">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="signatureTitle">Signature</h2>
+        <p class="modal-sub">Draw a signature, save it locally, and insert it into the currently open document artifact as a new version.</p>
+      </div>
+      <button class="icon-btn" data-close="signatureModal" aria-label="Close signature">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <canvas id="signatureCanvas" width="520" height="180" class="sig-canvas"></canvas>
+      <p class="field-hint" id="sigStatus" style="margin:0">Draw with mouse, touch, or pen. Saved signatures stay in this browser only.</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input class="input" id="sigNameInput" type="text" placeholder="Signature name (optional)" style="flex:1; min-width:180px;">
+        <button class="btn btn-sm" id="sigClearBtn">Clear</button>
+        <button class="btn btn-primary btn-sm" id="sigSaveBtn">Save signature</button>
+      </div>
+      <div id="sigList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ EMOJI MODAL ============ -->
+<div class="modal-overlay" id="emojiModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="emojiTitle" style="width:min(480px,100%)">
+    <div class="modal-header">
+      <h2 class="modal-title" id="emojiTitle" style="font-size:18px">Insert emoji</h2>
+      <button class="icon-btn" data-close="emojiModal" aria-label="Close emoji picker">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body"><div class="emoji-grid" id="emojiGrid"></div></div>
+  </div>
+</div>
+
+<!-- ============ MCP TOOLS MODAL ============ -->
+<div class="modal-overlay" id="mcpModal" aria-hidden="true">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="mcpTitle">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="mcpTitle">Tools · MCP</h2>
+        <p class="modal-sub">Local MCP server over stdio, configured only via the backend terminal env var <code>ODYSSEUS_MCP_CMD</code>. Nothing runs unless you click a tool's Call button.</p>
+      </div>
+      <button class="icon-btn" data-close="mcpModal" aria-label="Close MCP tools">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <span class="status-line" style="font-size:13px;"><span class="dot" id="mcpStatusDot"></span><span id="mcpStatusText">Not configured</span></span>
+        <button class="btn btn-sm" id="mcpRefreshBtn">Refresh tools</button>
+      </div>
+      <div id="mcpToolsList"></div>
+      <pre class="mail-body hidden" id="mcpOut"></pre>
+    </div>
+  </div>
+</div>
+
+<!-- ============ COMMAND PALETTE ============ -->
+<div class="modal-overlay top" id="paletteModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Command palette" style="width:min(640px,100%)">
+    <div class="palette-input-wrap">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="paletteInput" type="text" placeholder="Search chats, projects, actions…" spellcheck="false">
+      <span class="kbd">Esc</span>
+    </div>
+    <div class="palette-list" id="paletteList"></div>
+  </div>
+</div>
+
+<!-- Prompts modal -->
+<div class="modal-overlay" id="promptsOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Prompts">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Prompts</h2>
+      <button class="icon-btn" id="closePrompts" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="muted" style="margin-bottom:10px;font-size:12px">Save reusable prompts. Type <code>/</code> in chat to insert one.</p>
+      <div style="display:grid;gap:8px;margin-bottom:12px">
+        <input id="promptTitleInput" type="text" placeholder="Title (e.g. Summarize)" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)">
+        <input id="promptCommandInput" type="text" placeholder="Command (e.g. summarize)" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)">
+        <textarea id="promptContentInput" rows="4" placeholder="Prompt content..." style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);resize:vertical"></textarea>
+        <div><button class="primary-btn" id="savePromptBtn" type="button">Save prompt</button></div>
+      </div>
+      <div id="promptsList" style="display:grid;gap:8px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Models modal -->
+<div class="modal-overlay" id="modelsOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Models">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Models</h2>
+      <button class="icon-btn" id="closeModels" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="muted" style="margin-bottom:10px;font-size:12px">Manage local Ollama models (runs on your machine).</p>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <input id="pullModelInput" type="text" placeholder="Pull model name (e.g. llama3.2)" style="flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)">
+        <button class="primary-btn" id="pullModelBtn" type="button">Pull</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <button class="mini-btn" id="warmModelBtn" type="button">Warm up active model</button>
+        <button class="mini-btn" id="unloadModelBtn" type="button">Unload model (free RAM)</button>
+      </div>
+      <div id="modelsList" style="display:grid;gap:8px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Memory modal -->
+<div class="modal-overlay" id="memoryOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Memory">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Memory</h2>
+      <button class="icon-btn" id="closeMemory" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="muted" style="margin-bottom:10px;font-size:12px">Saved facts/preferences the assistant can use in replies (local only).</p>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <input id="memoryInput" type="text" placeholder="e.g. I prefer short answers" style="flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)">
+        <button class="primary-btn" id="addMemoryBtn" type="button">Add</button>
+      </div>
+      <div id="memoryList" style="display:grid;gap:8px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="visually-hidden" id="liveAnnounce" aria-live="polite"></div>
+<input type="file" id="fileInput" multiple hidden>
+<input type="file" id="folderInput" multiple hidden>
+<input type="file" id="knowledgeFileInput" multiple hidden>
+<input type="file" id="knowledgeFolderInput" multiple hidden>
+<canvas id="captureCanvas" class="hidden"></canvas>
+
+<script src="./app.js?v=20"></script>
+</body>
+</html>
+
