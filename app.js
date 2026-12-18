@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    Local AI Workspace - Claude-style UI over Ollama (no tools/MCP)
    State: projects[] / threads[] / messages[] / artifacts[]
    ============================================================ */
@@ -1367,8 +1367,8 @@ function renderDiffHtml(art, curIdx) {
   const rows = diffLines(a.content, b.content);
   const adds = rows.filter(r => r.kind === 'add').length, dels = rows.filter(r => r.kind === 'del').length;
   const capped = rows.slice(0, 700);
-  let html = '<div class="diff-wrap"><div class="diff-meta"><span>Comparing <strong>v' + (a.version || prevIdx + 1) + '</strong> â†’ <strong>v' + (b.version || curIdx + 1) + '</strong></span>' +
-    '<span class="diff-add-count">+' + adds + ' added</span><span class="diff-del-count">âˆ’' + dels + ' removed</span>' +
+  let html = '<div class="diff-wrap"><div class="diff-meta"><span>Comparing <strong>v' + (a.version || prevIdx + 1) + '</strong> -> <strong>v' + (b.version || curIdx + 1) + '</strong></span>' +
+    '<span class="diff-add-count">+' + adds + ' added</span><span class="diff-del-count">-' + dels + ' removed</span>' +
     (rows.length > capped.length ? '<span>Showing first 700 lines</span>' : '') + '</div><div class="diff-table">';
   capped.forEach(r => {
     html += '<div class="diff-line ' + r.kind + '"><span class="diff-ln">' + (r.oldIdx === null ? '' : r.oldIdx + 1) + '</span><span class="diff-ln">' + (r.newIdx === null ? '' : r.newIdx + 1) + '</span><span class="diff-txt">' + (esc(r.text) || ' ') + '</span></div>';
@@ -2109,7 +2109,7 @@ function handleSlashCommand(rawText) {
     store.tasks = store.tasks || [];
     store.tasks.unshift({ id: uid(), text: label, due, done: false, createdAt: Date.now() });
     saveStore();
-    return 'âœ… Task added' + (due ? ' for ' + due : '') + ': ' + label;
+    return 'OK Task added' + (due ? ' for ' + due : '') + ': ' + label;
   }
   if (cmd === 'effort') {
     const aliases = { light:'low', balanced:'normal', medium:'normal', med:'normal', standard:'normal', extreme:'ultra', godmode:'god' };
@@ -2142,9 +2142,9 @@ function renderQueue() {
     '<button type="button" class="q-main" data-q-main="' + i + '" title="Steer / edit">' + esc(item.text || '(attachments only)') + '</button>' +
     (item.attachments && item.attachments.length ? '<span class="q-att"> ' + item.attachments.length + '</span>' : '') +
     '<span class="q-actions">' +
-    '<button type="button" class="q-act" data-q-up="' + i + '" title="Move up" aria-label="Move queued prompt up">â†‘</button>' +
-    '<button type="button" class="q-act" data-q-down="' + i + '" title="Move down" aria-label="Move queued prompt down">â†“</button>' +
-    '<button type="button" class="q-act" data-q-steer="' + i + '" title="Steer / edit" aria-label="Steer queued prompt">âœŽ</button>' +
+    '<button type="button" class="q-act" data-q-up="' + i + '" title="Move up" aria-label="Move queued prompt up">Up</button>' +
+    '<button type="button" class="q-act" data-q-down="' + i + '" title="Move down" aria-label="Move queued prompt down">Down</button>' +
+    '<button type="button" class="q-act" data-q-steer="' + i + '" title="Steer / edit" aria-label="Steer queued prompt">Edit</button>' +
     '<button type="button" class="q-act q-del" data-q-del="' + i + '" title="Remove from queue" aria-label="Remove queued prompt">utton>' +
     '</span></div>').join('');
   syncModelMeta();
@@ -2408,7 +2408,7 @@ function checkReminders() {
   const todayStr = new Date().toISOString().slice(0, 10);
   const due = (store.tasks || []).filter(t => !t.done && t.due && t.due <= todayStr);
   if (due.length) {
-    showBanner('â° ' + due.length + ' task reminder' + (due.length === 1 ? '' : 's') + ': ' + due.slice(0, 3).map(t => t.text).join(' | ') + (due.length > 3 ? ' ...' : '') + ' - open Notes & Tasks in the sidebar.', 'warn');
+    showBanner('! ' + due.length + ' task reminder' + (due.length === 1 ? '' : 's') + ': ' + due.slice(0, 3).map(t => t.text).join(' | ') + (due.length > 3 ? ' ...' : '') + ' - open Notes & Tasks in the sidebar.', 'warn');
   }
 }
 
@@ -3456,7 +3456,7 @@ function insertSignature(id) {
   const sig = (store.signatures || []).find(s => s.id === id);
   const art = getArtifact(rt.activeArtifactId);
   if (!sig) return;
-  if (!art) { status.textContent = 'Open a document artifact first (chat â†’ artifact card), then insert the signature.'; return; }
+  if (!art) { status.textContent = 'Open a document artifact first (chat -> artifact card), then insert the signature.'; return; }
   const cur = (art.versions || [])[art.versions.length - 1];
   if (!cur) return;
   const snippet = (art.type === 'html' || art.language === 'html')
