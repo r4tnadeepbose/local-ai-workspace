@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 // Electron launcher: starts Ollama + local server with RAM-safe env, opens Local AI Workspace, grants localhost mic/camera permissions, cleans up on exit.
 const { app, BrowserWindow, shell, session, desktopCapturer } = require('electron');
 const { spawn } = require('child_process');
@@ -131,7 +131,7 @@ async function createWindow() {
     height: 860,
     minWidth: 980,
     minHeight: 640,
-    title: 'Local â€” AI Workspace',
+    title: 'Local — AI Workspace',
     icon: iconPath(),
     backgroundColor: '#FAF9F5',
     autoHideMenuBar: true,

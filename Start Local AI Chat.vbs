@@ -1,4 +1,4 @@
-﻿Set WshShell = CreateObject("WScript.Shell")
+Set WshShell = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
 
 workspace = "C:\Users\boser\OneDrive\Documents\Default Project"

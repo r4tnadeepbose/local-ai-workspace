@@ -1,4 +1,4 @@
-﻿# Local AI Workspace
+# Local AI Workspace
 
 A local-first desktop AI workspace built on [Ollama](https://ollama.com). It runs a local chat UI, local model management, local Whisper STT (optional), and web-search-backed answers when enabled.
 

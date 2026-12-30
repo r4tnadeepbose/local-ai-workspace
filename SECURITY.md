@@ -1,4 +1,4 @@
-﻿# Security Notes (LLM App)
+# Security Notes (LLM App)
 
 This project is a **local, single-user** Ollama workspace. It is not a hosted multi-user SaaS. The notes below map practical safeguards to OWASP LLM Top 10 style risks.
 

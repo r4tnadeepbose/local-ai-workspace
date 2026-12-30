@@ -49,7 +49,7 @@ function defaultStore() {
   return {
     settings: {
       baseUrl: 'http://localhost:11434',
-      model: 'deepseek-coder-v2:lite',
+      model: 'qwen3:4b',
       systemPrompt: '',
       steer: '',
       effort: 'normal',          // low | normal | high | max | ultra | god | creator
@@ -99,8 +99,8 @@ function loadStore() {
     s.prompts = Array.isArray(s.prompts) ? s.prompts : [];
     s.memories = Array.isArray(s.memories) ? s.memories : [];
     s.archivedThreadIds = Array.isArray(s.archivedThreadIds) ? s.archivedThreadIds : [];
-    // Default to deepseek-coder-v2:lite (user preference). Qwen stays installed but not default.
-    if (!s.settings.model || s.settings.model === 'qwen3:14b') s.settings.model = 'deepseek-coder-v2:lite';
+    // Default to qwen3:4b (only model kept by user).
+    if (!s.settings.model || s.settings.model === 'qwen3:14b' || s.settings.model === 'deepseek-coder-v2:lite') s.settings.model = 'qwen3:4b';
     s.threads.forEach(t => { t.messages = t.messages || []; t.projectId = t.projectId || null; });
     s.threads.forEach(t => t.messages.forEach(m => { delete m._streaming; delete m._thinkingStart; }));
     s.artifacts.forEach(a => (a.versions || []).forEach(v => delete v._streaming));
