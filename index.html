@@ -422,13 +422,13 @@
       <div class="field">
         <label for="setEffort">Effort / steering level</label>
         <select class="select-input" id="setEffort">
-          <option value="low">Low — minimal/fastest (temp 0.1, 2k ctx, 256 tokens)</option>
-          <option value="normal" selected>Normal — balanced (temp 0.4, 4k ctx, 768 tokens)</option>
-          <option value="high">High — thorough (temp 0.6, 8k ctx, 1536 tokens)</option>
-          <option value="max">Max — strong (temp 0.7, 8k ctx, 2048 tokens)</option>
-          <option value="ultra">Ultra — deepest safe push (temp 0.8, 8k ctx, 3072 tokens)</option>
+          <option value="low">Low — concise (4k ctx, 1024 tokens)</option>
+          <option value="normal" selected>Normal — balanced full answers (8k ctx, 4096 tokens)</option>
+          <option value="high">High — thorough (16k ctx, 6144 tokens)</option>
+          <option value="max">Max — long/detailed (32k ctx, 8192 tokens)</option>
+          <option value="ultra">Ultra — biggest answers (32k ctx, 12288 tokens)</option>
         </select>
-        <div class="hint">5 levels (Low to Ultra). Each level scales intensity (params + steering). Context/output capped for speed and ~25GB RAM safety. Normal uses manual settings below.</div>
+        <div class="hint">Higher levels allow longer, fuller answers. Normal uses manual settings below. For qwen3:4b on 32GB RAM, 32k context is safe.</div>
       </div>
       <div class="field">
         <label for="setSteer">Steer (extra instruction)</label>
@@ -457,8 +457,8 @@
           <input type="range" id="setTemp" min="0" max="1.5" step="0.1" value="0.6" aria-label="Temperature">
           <span class="range-val" id="setTempVal">0.6</span>
         </div>
-        <div class="hint" style="margin-top:10px">Max output tokens (num_predict, 0 = model default)</div>
-        <input class="input" id="setNumPredict" type="number" min="0" step="64" value="0" style="margin-top:6px">
+        <div class="hint" style="margin-top:10px">Max output tokens (num_predict, 0 = auto / big answers)</div>
+        <input class="input" id="setNumPredict" type="number" min="0" step="256" value="4096" style="margin-top:6px">
         <div class="hint" style="margin-top:10px">Top P / Repeat penalty</div>
         <div style="display:flex; gap:8px; margin-top:6px;">
           <input class="input" id="setTopP" type="number" min="0" max="1" step="0.05" value="0.9" style="flex:1" aria-label="Top P">
@@ -466,9 +466,10 @@
         </div>
         <div class="hint" style="margin-top:10px">Context sent to the model (num_ctx)</div>
         <select class="select-input" id="setCtx" style="margin-top:6px">
-          <option value="4096">4k - fastest, small chats</option>
+          <option value="4096">4k - small/fast</option>
           <option value="8192">8k</option>
-          <option value="16384" selected>16k - capped to 8k automatically (20GB RAM policy)</option>
+          <option value="16384" selected>16k - recommended for full answers</option>
+          <option value="32768">32k - biggest context (qwen3:4b fits on 32GB RAM)</option>
         </select>
       </div>
       <div class="field">
