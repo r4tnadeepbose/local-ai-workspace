@@ -1877,7 +1877,7 @@ async function generateAssistant(thread) {
     const res = await fetch(baseUrl() + '/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, messages: apiMessages, stream: true, keep_alive: '3m', options: effectiveGenOptions() }),
+      body: JSON.stringify(Object.assign({ model, messages: apiMessages, stream: true, keep_alive: '3m', options: effectiveGenOptions() }, /qwen3|deepseek-r1|qwq|gpt-oss/i.test(model) ? { think: false } : {})),
       signal: ctl.signal,
     });
     if (!res.ok) {
@@ -2453,7 +2453,7 @@ async function streamModelTo(model, messages, signal, onText) {
   const res = await fetch(baseUrl() + '/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, messages, stream: true, keep_alive: '3m', options: effectiveGenOptions() }),
+    body: JSON.stringify(Object.assign({ model, messages, stream: true, keep_alive: '3m', options: effectiveGenOptions() }, /qwen3|deepseek-r1|qwq|gpt-oss/i.test(model) ? { think: false } : {})),
     signal,
   });
   if (!res.ok) {
